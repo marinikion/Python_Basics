@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MP-Notizen</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#ffffff;--text:#1d1f23;--muted:#5d6470;--line:#e3e3df;--accent:#1f5fae;--accent2:#e8f0fb;--codebg:#f4f5f7;--codetext:#24292f;--info:#eef7ee;--infob:#2e7d32}
+body.dark{--bg:#16181c;--panel:#1e2127;--text:#e4e6ea;--muted:#9aa3ae;--line:#2e333b;--accent:#7cb3ff;--accent2:#22324a;--codebg:#111317;--codetext:#d7dae0;--info:#1d2f22;--infob:#81c784}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:15px}
+header{position:sticky;top:0;z-index:20;display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.55rem 1rem;background:var(--panel);border-bottom:1px solid var(--line)}
+header .logo{font-weight:700}
+header button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:.35rem .6rem;cursor:pointer;font-size:.9rem}
+header button:hover{border-color:var(--accent)}
+main{max-width:1000px;margin:0 auto;padding:1.2rem 1rem 4rem}
+h1{margin:.2rem 0 .3rem;font-size:1.7rem}
+.intro{color:var(--muted);margin:.2rem 0 1rem}
+.links{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;margin:0 0 1rem}
+.links ul{margin:.3rem 0 0;padding-left:1.2rem}
+.toc{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+.toc a{font-size:.85rem;padding:.2rem .6rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--accent);background:var(--panel)}
+.toc a:hover{background:var(--accent2)}
+a{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1rem;scroll-margin-top:70px}
+.card h3{margin:0 0 .3rem;font-size:1.15rem}
+.meta{color:var(--muted);font-size:.85rem;margin:.1rem 0 .5rem}
+p{margin:.45rem 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--codebg);padding:.05em .3em;border-radius:4px;color:var(--codetext)}
+.infobox{background:var(--info);border-left:4px solid var(--infob);border-radius:6px;padding:.6rem .9rem;margin:.6rem 0}
+.infobox p{margin:.5rem 0 .2rem}
+.codewrap{position:relative;margin:.6rem 0}
+.code-title{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted);padding:.25rem .7rem;background:var(--codebg);border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;display:inline-block}
+.code-title + pre{border-top-left-radius:0}
+pre.code{margin:0;background:var(--codebg);border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem;overflow:auto;max-height:70vh;line-height:1.45}
+pre.code code{background:none;padding:0;font-size:.85rem;white-space:pre;color:var(--codetext)}
+.copy{position:absolute;top:.35rem;right:.35rem;font-size:.75rem;padding:.15rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--muted);cursor:pointer;opacity:.85}
+.code-title ~ .copy{top:1.9rem}
+.copy:hover{opacity:1;color:var(--accent)}
+</style>
+</head>
+<body>
+<header><span class="logo">MP-Notizen</span><button id="dm" type="button">Dunkel / Hell</button></header>
+<main>
+<h1>MP-Notizen</h1>
+<p class="intro">Mein eigener Code aus der Python-Klausurvorbereitung (IPP), unverändert, mit Kopier-Knopf.</p>
+<div class="links"><b>Aufgabenstellungen</b>
+<ul>
+<li><a href="https://ingenieurwissenschaftliches-programmieren-mit-python-ipp-f9bf0b.pages.gwdg.de/theory.html" target="_blank" rel="noopener">Kursseite: Theorie (Grundlagen der Programmierung)</a></li>
+<li><a href="https://ingenieurwissenschaftliches-programmieren-mit-python-ipp-f9bf0b.pages.gwdg.de/exercises/exercises.html" target="_blank" rel="noopener">Kursseite: Übungen (die eigentlichen Aufgaben)</a></li>
+</ul></div>
+<nav class="toc"><a href="#u13">Ü1–3</a><a href="#u3">Ü3</a><a href="#u4">Ü4</a><a href="#einlesen">Einlesen</a><a href="#fehler">try/except</a><a href="#u5">Ü5</a></nav>
+<section class="card" id="u13">
+<h3>Übung 1 bis 3: Divisionen, Funktionen, Schleifen</h3>
+<p class="meta">Datei: <code>IPP_Uebung_1_und_3.py</code></p>
+<p>Sinus-Reihe, <code>fak()</code>, <code>my_sin()</code> im Vergleich mit <code>math.sin()</code>.</p>
+<div class="codewrap"><div class="code-title">IPP_Uebung_1_und_3.py</div><pre class="code"><code>import math
+
+# x=3.1415/4
+# sin_x=(x)/1-(x*x*x)/(3*2*1)+(x*x*x*x*x)/(5*4*3*2*1)
+# print(&#x27;sin(&#x27;,x,&#x27;)=&#x27;, sin_x)
+
+
+# x = float(input(&#x27;Give me a number for x:&#x27;) )
+# sin_x=(x)/1-(x*x*x)/(3*2*1)+(x*x*x*x*x)/(5*4*3*2*1)
+# print(&#x27;sin(&#x27;,x,&#x27;)=&#x27;, sin_x)
+
+# x_degrees = float(input(&#x27;Give me a number for x in degrees:&#x27;) )
+# x_radians = x_degrees * 3.14159 / 180
+# sin_x=(x_radians)/1-(x_radians*x_radians*x_radians)/(3*2*1)+(x_radians*x_radians*x_radians*x_radians*x_radians)/(5*4*3*2*1)
+# print(&#x27;sin(&#x27;,x_degrees,&#x27;°)=&#x27;, sin_x)
+
+# def fak(n):
+#     if n==1:
+#         return 1
+#     if n==3:
+#         return 3*2*1
+#     if n==5:
+#         return 5*4*3*2*1
+#     else:
+#         return None
+
+# def fak(n):
+#   # Startwert der Berechnung
+#   # Wir berechnen mindestens immer 0!
+#   i_n = 0   # i_n = Iterator i von 0 bis n
+#   # Hiermit merken wir uns jeweils den zuletzt berechneten
+#   # Fakultätswert
+#   n_fak = 1 # 0! = 1
+
+#   # wir überprüfen, ob wir n schon erreicht haben ...
+#   if i_n &lt; n:
+#     # wenn nicht gehen wir eine &quot;Zeile weiter&quot; =&gt; n! = (n-1)! n
+#     i_n = i_n + 1
+#     n_fak = n_fak * i_n # n_fak = 1!
+#   # wir überprüfen, ob wir n schon erreicht haben ...
+#   if i_n &lt; n:
+#     # wenn nicht gehen wir eine &quot;Zeile weiter&quot; =&gt; n! = (n-1)! n
+#     i_n = i_n + 1
+#     n_fak = n_fak * i_n # n_fak = 2!
+#   # wir überprüfen, ob wir n schon erreicht haben ...
+#   if i_n &lt; n:
+#     # wenn nicht gehen wir eine &quot;Zeile weiter&quot; =&gt; n! = (n-1)! n
+#     i_n = i_n + 1
+#     n_fak = n_fak * i_n # n_fak = 3!
+#   # wir überprüfen, ob wir n schon erreicht haben ...
+#   if i_n &lt; n:
+#     # wenn nicht gehen wir eine &quot;Zeile weiter&quot; =&gt; n! = (n-1)! n
+#     i_n = i_n + 1
+#     n_fak = n_fak * i_n # n_fak = 4!
+#   # wir überprüfen, ob wir n schon erreicht haben ...
+#   if i_n &lt; n:
+#     # wenn nicht gehen wir eine &quot;Zeile weiter&quot; =&gt; n! = (n-1)! n
+#     i_n = i_n + 1
+#     n_fak = n_fak * i_n # n_fak = 5!
+#   # Wir könnten jetzt ewig so weiter machen um n! für n &gt; 5 zu berechnen,
+#   # aber das machen wir gleich eleganter...
+#   return n_fak
+
+
+# def fak(n):
+#     i_n = 0
+#     n_fak = 1
+
+#     while i_n &lt; n:
+#         i_n = i_n + 1
+#         n_fak = n_fak * i_n
+#     return n_fak
+
+
+# x_degrees = float(input(&#x27;Give me a number for x in degrees:&#x27;))
+# x_radians = x_degrees * math.pi / 180
+
+# sin_x = 0
+# for n in range(10):
+#     sin_x=sin_x + (-1)**n*(x_radians**(2*n+1))/fak(2*n+1)
+
+# print(&#x27;sin(&#x27;,x_degrees,&#x27;°)=&#x27;, format(sin_x, &#x27;.4f&#x27;))
+
+# def fak(n):
+#     i_n = 0
+#     n_fak = 1
+
+#     while i_n &lt; n:
+#         i_n = i_n + 1
+#         n_fak = n_fak * i_n
+#     return n_fak
+
+
+# x_degrees = float(input(&#x27;Give me a number for x in degrees:&#x27;))
+# x_radians = x_degrees * math.pi / 180
+
+
+# i = 0
+# sin_x = 0
+# while i&lt;10:
+#     sin_x=sin_x + (-1)**i*(x_radians**(2*i+1))/fak(2*i+1)
+#     i = i + 1
+
+# print(&#x27;sin(&#x27;,x_degrees, &#x27;°)=&#x27;, sin_x)
+# print(&#x27;sin(&#x27;,x_degrees, &#x27;°)=&#x27;, format(sin_x, &#x27;.4f&#x27;))
+
+##### Beispiel 2.3 #############################################################
+
+# x = 3.1514/4
+# sin_x = math.sin(x)
+# print(&#x27;sin(&#x27;,x,&#x27;)=&#x27;, sin_x)
+
+# from math import sin
+# x = 3.1514/4
+# sin_x = sin(x)
+# print(&#x27;sin(&#x27;,x,&#x27;)=&#x27;, format(sin_x, &#x27;.4f&#x27;))
+
+# from math import *
+# x = 3.1514/4
+# sin_x = sin(x)
+# cos_x = cos(x)
+# print(&#x27;sin(&#x27;,x,&#x27;)=&#x27;, format(sin_x, &#x27;.4f&#x27;))
+# print(&#x27;cos(&#x27;,x,&#x27;)=&#x27;, format(cos_x, &#x27;.4f&#x27;))
+
+# import math as m
+# x = 3.1514/4
+# sin_x = m.sin(x)
+# print(&#x27;sin(&#x27;,x,&#x27;)=&#x27;, format(sin_x, &#x27;.4f&#x27;))
+
+
+# import math
+
+# x_degrees = float(input(&#x27;Give me a number for x in degrees:&#x27;))
+# x_radians = x_degrees*math.pi/180
+# sin_x = math.sin(x_radians)
+# print(&#x27;sin(&#x27;, x_degrees, &#x27;)=&#x27;, format(sin_x, &#x27;.4f&#x27;))
+
+
+##### Aufgabe 2.3 #############################################################
+x_degrees = float(input(&#x27;Give me a number for x in degrees: &#x27;))
+x_radians = x_degrees * math.pi / 180
+
+x_from_math = math.sin(x_radians)
+
+def fak(n):
+    i_n = 0
+    n_fak = 1
+
+    while i_n &lt; n:
+        i_n = i_n + 1
+        n_fak = n_fak * i_n
+    return n_fak
+
+def my_sin(x):
+    i = 0
+    sin_x = 0
+    while i&lt;10:
+        sin_x=sin_x + (-1)**i*(x**(2*i+1))/fak(2*i+1)
+        i = i + 1
+    return sin_x
+
+x_from_me = my_sin(x_radians)
+
+
+print(&#x27;My result: sin(&#x27;,x_degrees, &#x27;°)=&#x27;, x_from_me)
+print(&#x27;Math result: sin(&#x27;,x_degrees, &#x27;°)=&#x27;, x_from_math) </code></pre><button class="copy" type="button">Kopieren</button></div>
+</section>
+<section class="card" id="u3">
+<h3>Übung 3: Listen, Schleifen, Datei schreiben</h3>
+<p class="meta">Datei: <code>IPP_Uebung_3.py</code></p>
+<p>Sinuswerte in Listen, Ausgabe in eine Datei, Eingaben prüfen.</p>
+<div class="codewrap"><div class="code-title">IPP_Uebung_3.py</div><pre class="code"><code># q_liste = [42, 3.1415, True, &#x27;Python&#x27;, [1, 2, 3]]
+
+# # wir schauen uns die Datentypen und -werte der Listenelemente an
+# i_n = 0
+# while i_n &lt; len(q_liste):
+#   print(&#x27;Datentyp: &#x27;, type(q_liste[i_n]), &#x27; Datenwert= &#x27;, q_liste[i_n])
+#   i_n += 1
+
+# # wenn wir einem Listenelement einen neuen Wert eines anderen Datentyps
+# # zuweisen, ändert auch das Listenelement seinen Datentyp
+# q_liste[0] = q_liste[0] + q_liste[1]
+# print(&#x27;Datentyp: &#x27;, type(q_liste[0]), &#x27; Datenwert= &#x27;, q_liste[0])
+
+
+
+
+# list_1 = [1,2,3]
+# print(list_1)
+
+# # mit der Funktion append() können wir EIN neues Element hinten anfügen
+# list_1.append(4)
+# print(list_1)
+
+# # mit der Funktion insert() fügen wir ein Element an einer Position ein
+# list_1.insert(2, 5) # wir fügen das Element 5 an Index 2 (also an 3. Stelle) ein
+# print(list_1)
+
+# # mit der Funktion remove() können wir ein Element aus der Liste entfernen
+# list_1.remove(3)  # wir entfernen das erste Element mit dem Wert 3 aus der Liste
+# print(list_1)
+
+# # # wenn bei remove() der Wert nicht in der Liste enthalten ist sieht es so aus:
+# # list_1.remove(7)  # wir entfernen das erste Element mit dem Wert 7
+# # print(list_1)
+
+# # ... vorheriger Code
+
+# # diese Zeilen ersetzen die Zeilen 17/18
+# if 7 in list_1:
+#   list_1.remove(7)  # wir entfernen das erste Element mit dem Wert 7
+#   print(list_1)
+
+# # Neben den hier aufgeführten Funktionen, gibt es viele weitere, die auf
+# # Listen arbeiten.
+
+
+
+
+# #------------------------
+# print(&#x27;Liste fest vorgegeben:&#x27;)
+# for i in [0,1,2,3,4,5,6]:
+#   print(i)
+# #------------------------
+# print(&#x27;Liste als Variable:&#x27;)
+# list_1 = [0,1,2,3,4,5,6]
+
+# print(&#x27;Schleife über alle Elemente der Liste:&#x27;)
+# for i in list_1:
+#   print(i)
+
+# print(&#x27;Schleife bis zum 3.Element der Liste:&#x27;)
+# for i in list_1[:3]:
+#   print(i)
+
+# print(&#x27;Schleife über jedes 2.Element in der Liste:&#x27;)
+# for i in list_1[::2]:
+#   print(i)
+
+# print(&#x27;Schleife über jedes 2.Element in der Liste von hinten:&#x27;)
+# for i in list_1[::-2]:
+#   print(i)
+# #------------------------
+
+
+
+
+
+# #------------------------
+# print(&#x27;Schleife von 0..99 unter Nutzung von range()&#x27;)
+# for i in range(0,100):
+#   print(i)
+# #------------------------
+# # Natürlich können wir mit range() auch zunächst eine Liste
+# # erzeugen und dann die Schleife über die Liste laufen lassen
+# list_2 = range(0,100,10)
+# print(&#x27;Schleife über alle Elemente von list_2&#x27;)
+# for i in list_2:
+#   print(i)
+
+# # Allgemeine Form:
+# # range(Startwert, Endwert+1, Schrittweite)
+# #------------------------
+
+
+
+
+######## Aufgabe 3.1 #############################################################
+
+# import math
+
+# interval_min = 0
+# interval_max = 2*math.pi
+# n = 100
+# step = (interval_max - interval_min) / (n - 1)
+
+# x_list = []
+# sin_x_list = []
+# for i in range(n):
+#   x = interval_min + i * step
+#   x_list.append(x)
+#   sin_x_list.append(math.sin(x))
+
+# for i in range (n):
+#   print(format(x_list[i], &#x27;.4f&#x27;), format(sin_x_list[i], &#x27;.4f&#x27;))
+
+
+######## Beispiel 3.2 #############################################################
+
+# Datei öffnen
+
+
+
+# fd = open(&#x27;datei_1.txt&#x27;,&#x27;w&#x27;)    # open(filename, mode)
+# print(&#x27;Dateiname: &#x27;, fd.name)
+
+# # mit write() können wir einen STRING in die Datei schreiben
+# fd.write(&#x27;Ein sinnfreier Text&#x27;)
+# # ... und noch einen
+# fd.write(&#x27;Ein sinnfreier Text&#x27;)
+# # ... und einer geht noch
+# fd.write(&#x27;Ein sinnfreier Text&#x27;)
+
+# # Datei schließen
+# fd.close()
+
+###################
+
+# fd = open(&#x27;datei_1.txt&#x27;, &#x27;w&#x27;)
+# print(&#x27;Dateiname: &#x27;, fd.name)
+# fd.write(str(542) + &#x27;\n&#x27;)
+# fd.write(str(55) + &#x27;\t&#x27; + &#x27;Zeilenumbruch kommt jetzt\n&#x27;)
+# fd.close()
+
+
+###### Aufgabe 3.2.1 #############################################################
+
+# import math
+
+# interval_min = 0
+# interval_max = 2*math.pi
+# n = 100
+# step = (interval_max - interval_min) / (n - 1)
+
+# x_list = []
+# sin_x_list = []
+# for i in range(n):
+#   x = interval_min + i * step
+#   x_list.append(x)
+#   sin_x_list.append(math.sin(x))
+
+# fd = open(&#x27;sinus_dat.txt&#x27;, &#x27;w&#x27;)
+
+# for i in range (n):
+#     fd.write(format(x_list[i], &#x27;.4f&#x27;) + &#x27;\t&#x27; + format(sin_x_list[i], &#x27;.4f&#x27;) + &#x27;\n&#x27;) 
+
+# fd.close()
+
+# print(len(x_list), &#x27;Datensätze in der Datei&#x27;, fd.name, &#x27;gespeichert&#x27;) #ich koennte statt len(x_list) auch n schreiben, da beide Werte gleich sind
+
+
+###### Aufgabe 3.2.1 #############################################################
+
+import math
+
+interval_min = 0
+interval_max = 2*math.pi
+
+# n = int(input(&#x27;Geben Sie die Anzahl der Stuetzpunkte ein: &#x27;))
+# if n&lt;2:
+#    print(&#x27;Invalid number&#x27;)
+#    exit()
+
+# step = (interval_max - interval_min) / (n - 1)
+
+
+n = int(input(&#x27;Geben Sie die Anzahl der Stuetzpunkte ein: &#x27;))
+while n&lt;2:
+    print(&#x27;The number must be gretaer than 1&#x27;)
+    n = int(input(&#x27;Geben Sie die Anzahl der Stuetzpunkte ein: &#x27;))
+
+step = (interval_max - interval_min) / (n - 1)
+
+
+
+x_list = []
+sin_x_list = []
+for i in range(n):
+  x = interval_min + i * step
+  x_list.append(x)
+  sin_x_list.append(math.sin(x))
+
+dateiname = input(&#x27;Geben Sie den gewünschten Dateiname ein: &#x27;)
+
+fd = open(dateiname, &#x27;w&#x27;)
+
+for i in range (n):
+    fd.write(format(x_list[i], &#x27;.4f&#x27;) + &#x27;\t&#x27; + format(sin_x_list[i], &#x27;.4f&#x27;) + &#x27;\n&#x27;) 
+
+fd.close()
+
+print(len(x_list), &#x27;Datensätze in der Datei&#x27;, fd.name, &#x27;gespeichert&#x27;) #ich koennte statt len(x_list) auch n schreiben, da beide Werte gleich sind
+
+</code></pre><button class="copy" type="button">Kopieren</button></div>
+</section>
+<section class="card" id="u4">
+<h3>Übung 4: Datei einlesen und plotten</h3>
+<p class="meta">Datei: <code>IPP_Uebung_4.py</code></p>
+<div class="infobox"><b>Eingelesene Datei:</b> <code>sinus_dat.txt</code>, erzeugt in Aufgabe 3.2.1. 100 Zeilen mit je 2 Spalten (x und sin(x)), getrennt durch einen Tab, 4 Nachkommastellen, keine Kopfzeile.<div class="codewrap"><div class="code-title">sinus_dat.txt (Auszug)</div><pre class="code"><code>0.0000	0.0000
+0.0635	0.0634
+0.1269	0.1266
+...
+6.2832	-0.0000
+</code></pre></div></div>
+<div class="codewrap"><div class="code-title">IPP_Uebung_4.py</div><pre class="code"><code># ##### Beispiel 4.1 #############################################################
+
+# print(&#x27;Einlesen einer Werte-Tabelle&#x27;)
+
+# file_name = input(&#x27;Wie lautet der Dateiname? &#x27;)
+
+# # Datei öffnen
+# fd = open(file_name,&#x27;r&#x27;)
+
+# # Jetzt lesen wir alle Zeilen der Datei auf einmal ein. Die Funktion
+# # &#x27;readlines()&#x27; liefert uns eine Liste zurück, in der jeder Eintrag einer
+# # Zeile der Datei entspricht.
+# Lines = fd.readlines()
+
+# # wir erzeugen 2 leere Liste für x und y ...
+# x_list = []
+# y_list = []
+
+# # ... und arbeiten nun die Einträge der String-Liste
+# # nacheinander ab
+# for Line in Lines:
+#   # &#x27;split()&#x27; spaltet eine String in einzelne Wörter auf, als Trennzeichen
+#   # werden alle sog. &quot;Whitespace-Character&quot; angenommen (&#x27; &#x27; und &#x27;,&#x27; und &#x27;.&#x27; etc.)
+#   line_elements = Line.split()
+#   # jetzt wandeln wir die Teilstrings wieder in numerische Werte für x und y
+#   x_list.append(float(line_elements[0]))
+#   y_list.append(float(line_elements[1]))
+
+# # und geben das Ganze zur Kontrolle auf der Konsole aus
+# for i in range(0, len(x_list)):
+#   print(x_list[i], y_list[i])
+
+
+##### Beispiel 4.2 #############################################################
+
+
+# # Import des Moduls
+# import matplotlib.pyplot as plt
+
+# # wir legen 2 Listen mit Testwerten an
+# x = [0,1,2,3,4,5,6,7,8,9]
+# y = [1,1,-1,-1,1,1,-1,-1,1,1]
+
+# # dann folgt das Anlegen des Plot-Objekts
+# # fig (figure): Objekt, das das Plotfenster repräsentiert
+# # ax (axes):  Objekt, das das Koordinatensystem repräsentiert
+# (fig, ax) = plt.subplots()
+
+# # jetzt plotten wir unsere Testwerte in der Form &quot;y über x&quot;
+# ax.plot(x, y)
+
+# # und wenn alles fertig ist, dann erst &quot;veröffentlichen&quot; wir das Plotfenster
+# plt.show()
+
+
+# # Import des Moduls
+# import matplotlib.pyplot as plt
+
+# # wir legen 2 Listen mit Testwerten an
+# x = [0,1,2,3,4,5,6,7,8,9]
+# y = [1,1,-1,-1,1,1,-1,-1,1,1]
+
+# # dann folgt das Anlegen des Plot-Objekts
+# # fig (figure): Objekt, das das Plotfenster repräsentiert
+# # ax (axes):  Objekt, das das Koordinatensystem repräsentiert
+# (fig, ax) = plt.subplots()
+
+# # jetzt plotten wir unsere Testwerte in der Form &quot;y über x&quot;
+# ax.plot(x, y, &#x27;r:o&#x27;)
+# # einen 2.Kurvenverlauf kann man ganz problemlos &quot;hinzu&quot;-plotten
+# z = [0,1,0,-1,0,1,0,-1,0,1]     # x bleibt in diesem Fall gleich
+# ax.plot(x, z, color=&#x27;b&#x27;, linestyle=&#x27;--&#x27;, marker=&#x27;^&#x27;)
+
+# # wir können selber die Grenzen der Achsen festlegen ...
+# ax.set_xlim(-1, +10)
+# ax.set_ylim(-2, +2)
+# # ... und die Achsen beschriften ...
+# ax.set_xlabel(&#x27;x [rad]&#x27;)
+# ax.set_ylabel(&#x27;y&#x27;)
+# # ... und ein Gitter hinterlegen ...
+# ax.grid()
+# # ... und am Ende das Ganze mit einer Überschrift garnieren
+# ax.set_title(&#x27;Unser erster Plot mit Python&#x27;)
+
+# # und wenn alles fertig ist, dann erst &quot;veröffentlichen&quot; wir das Plotfenster
+# plt.show()
+
+
+##### Aufgabe 4.1 ################################################################################
+
+
+
+# Import des Moduls
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+def read_fct_values(file_name):
+    x_list, y_list = [], []
+    with open(file_name, &quot;r&quot;) as fd:
+        lines = fd.readlines()
+    for line in lines:                       # bei Kopfzeile: for line in lines[1:]:
+        teile = line.split()                 # &#x27;0.5 0.47\n&#x27; -&gt; [&#x27;0.5&#x27;, &#x27;0.47&#x27;]
+        if len(teile) &lt; 2:                   # leere / kaputte Zeilen überspringen
+            continue
+        x_list.append(float(teile[0]))       # String -&gt; float
+        y_list.append(float(teile[1]))
+    return x_list, y_list
+
+
+def plot_fct_values(x,y):
+    (fig, ax) = plt.subplots()
+    ax.plot(x,y,&#x27;r:&#x27;)
+    ax.set_xlabel(&#x27;x [rad]&#x27;)
+    ax.set_ylabel(&#x27;sin(x)&#x27;)
+    ax.grid(True)
+    ax.set_title(&#x27;Sinusfunktion&#x27;)
+    plt.show()
+
+print(&quot;Dieses Programm liest Wertepaare von der gewuenschten Datei ein und plottet sie&quot;)
+file_name = input(&quot;Geben Sie die Dateiname ein&quot;)
+x, y = read_fct_values(file_name)
+print(len(x), &quot;Wertepaare eingelesen&quot;)
+plot_fct_values(x,y)
+
+
+
+</code></pre><button class="copy" type="button">Kopieren</button></div>
+</section>
+<section class="card" id="einlesen">
+<h3>Einlesen mit Varianten (Kopfzeile, Komma, Semikolon)</h3>
+<p class="meta">Datei: <code>Claude_Aufgabe_Einlesen.py</code></p>
+<div class="infobox"><b>Eingelesene Dateien:</b> drei kleine Testdateien mit jeweils Kopfzeile und 4 Datenzeilen.<p><code>a_kopfzeile.txt</code>: Trenner Leerzeichen</p><div class="codewrap"><div class="code-title">a_kopfzeile.txt</div><pre class="code"><code>t v
+0.0 0.0
+1.0 2.5
+2.0 4.8
+3.0 7.1
+</code></pre></div><p><code>b_komma.csv</code>: Trenner Komma</p><div class="codewrap"><div class="code-title">b_komma.csv</div><pre class="code"><code>zeit,temp
+0,20.5
+1,21.0
+2,22.4
+3,23.1
+</code></pre></div><p><code>c_semikolon.csv</code>: Trenner Semikolon, Dezimalkomma</p><div class="codewrap"><div class="code-title">c_semikolon.csv</div><pre class="code"><code>zeit;weg
+0;0,0
+1;1,5
+2;3,2
+3;6,1
+</code></pre></div></div>
+<div class="codewrap"><div class="code-title">Claude_Aufgabe_Einlesen.py</div><pre class="code"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+def read_a():
+    x_list, y_list = [], []
+    with open(&quot;a_kopfzeile.txt&quot;, &quot;r&quot;) as fd:
+        lines = fd.readlines()
+    for line in lines[1:]:                       # bei Kopfzeile: for line in lines[1:]:
+        teile = line.split()                 # &#x27;0.5 0.47\n&#x27; -&gt; [&#x27;0.5&#x27;, &#x27;0.47&#x27;]
+        if len(teile) &lt; 2:                   # leere / kaputte Zeilen überspringen
+            continue
+        x_list.append(float(teile[0]))       # String -&gt; float
+        y_list.append(float(teile[1]))
+    print(len(x_list), &quot;Wertepaare eingelesen&quot;)
+    return x_list, y_list
+
+#### Für b mit Komma brauche ich noch kein csv ####
+def read_b():
+    x_list, y_list = [], []
+    with open(&quot;b_komma.csv&quot;, &quot;r&quot;) as fd:
+        lines = fd.readlines()
+    for line in lines[1:]:
+        teile = line.split(&#x27;,&#x27;)          # nur das hier ist neu
+        if len(teile) &lt; 2:
+            continue
+        x_list.append(float(teile[0]))
+        y_list.append(float(teile[1]))
+    print(len(x_list), &quot;Wertepaare eingelesen&quot;)
+    return x_list, y_list
+
+
+# #### Falls ich das doch mit csv machen muss, geht das so: #####
+# def read_b():
+#     zeit_list, temp_list = [], []
+#     import csv
+#     with open(&quot;b_komma.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fd:
+#         reader = csv.reader(fd, delimiter=&quot;,&quot;)
+#         kopf = next(reader)                   # erste Zeile = Kopfzeile
+#         for zeile in reader:                  # zeile ist eine Liste von Strings
+#             zeit_list.append(float(zeile[0]))
+
+#     with open(&quot;b_komma.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fd:
+#         for zeile in csv.DictReader(fd):      # Zugriff über Spaltennamen
+#             temp_list.append(float(zeile[&quot;temp&quot;]))
+#     return zeit_list, temp_list
+
+
+def read_c():
+    zeit_list_2, weg_list = [], []
+    with open(&quot;c_semikolon.csv&quot;, &#x27;r&#x27;) as fd:
+        lines = fd.readlines()
+        for line in lines[1:]:
+            teile = line.split(&#x27;;&#x27;)
+            if len(teile) &lt; 2:
+                continue
+            zeit = teile[0].replace(&#x27;,&#x27;, &#x27;.&#x27;)     # &#x27;0&#x27; bleibt &#x27;0&#x27;
+            weg = teile[1].replace(&#x27;,&#x27;, &#x27;.&#x27;)      # &#x27;1,5&#x27; → &#x27;1.5&#x27;
+            zeit_list_2.append(float(zeit))
+            weg_list.append(float(weg))
+        print(len(zeit_list_2), &quot;Wertepaare eingelesen&quot;)
+        return zeit_list_2, weg_list
+###### !!!!! Die Reihenfolge ist split → replace auf dem String → float !!!!!! #######
+
+
+
+### Hauptprogramm ###
+x1, y1 = read_a()
+print(x1, y1)
+x2, y2 = read_b()
+print(x2, y2)
+x3, y3 = read_c()
+print(x3, y3)
+
+</code></pre><button class="copy" type="button">Kopieren</button></div>
+</section>
+<section class="card" id="fehler">
+<h3>Fehler beim Öffnen abfangen (try / except)</h3>
+<p class="meta">Datei: <code>Claude_Aufgabe_Fehler_beim_Oeffnen_abfangen.py</code></p>
+<div class="infobox"><b>Eingelesene Datei:</b> <code>c_semikolon.csv</code> (Trenner Semikolon, Dezimalkomma, mit Kopfzeile). Der Dateiname wird abgefragt.<div class="codewrap"><div class="code-title">c_semikolon.csv</div><pre class="code"><code>zeit;weg
+0;0,0
+1;1,5
+2;3,2
+3;6,1
+</code></pre></div></div>
+<div class="codewrap"><div class="code-title">Claude_Aufgabe_Fehler_beim_Oeffnen_abfangen.py</div><pre class="code"><code>def read_c():
+    zeit_list_2, weg_list = [], []
+    while True:
+        file_name = input(&#x27;Dateiname: &#x27;)
+        try:
+            with open(file_name, &#x27;r&#x27;) as fd:     # hier kann der Fehler auftreten
+                lines = fd.readlines()
+            break                                # Datei war da → Schleife verlassen
+        except FileNotFoundError:
+            print(&#x27;Die Datei existiert nicht, versuch es nochmal.&#x27;)
+
+    for line in lines[1:]:
+        teile = line.split(&#x27;;&#x27;)
+        if len(teile) &lt; 2:
+            continue
+        zeit_list_2.append(float(teile[0].replace(&#x27;,&#x27;, &#x27;.&#x27;)))
+        weg_list.append(float(teile[1].replace(&#x27;,&#x27;, &#x27;.&#x27;)))
+    return zeit_list_2, weg_list
+
+x, y = read_c()
+print(x, y)</code></pre><button class="copy" type="button">Kopieren</button></div>
+</section>
+<section class="card" id="u5">
+<h3>Übung 5: NumPy und Subplots</h3>
+<p class="meta">Datei: <code>IPP_Uebung_5.py</code></p>
+<p>Mehrere Funktionen plotten, Subplots, 2×2-Raster mit Hüllkurve.</p>
+<div class="codewrap"><div class="code-title">IPP_Uebung_5.py</div><pre class="code"><code># import numpy as np
+# import matplotlib.pyplot as plt
+
+# # ---- Berechnung --------
+# # 2 np-arrays mit Nullen vom Typ np.float32 anlegen
+# x = np.zeros(100, dtype=np.float32)
+# sin_x = np.zeros(100, dtype=np.float32)
+
+# # Schrittweite für 100 Schritte im Intervall 0..2PI
+# dx = 2*np.pi / 100
+
+# # x-Startwert für die for-Schleife
+# curr_x = 0.0
+
+# # und jetzt über alle 100 Schritte iterieren
+# for i_n in range(0,100):
+#   x[i_n] = curr_x
+#   sin_x[i_n] = np.sin(x[i_n])
+#   curr_x += dx
+
+# # ---- Anzeige --------
+# # figure anlegen
+# (fig, ax) = plt.subplots()
+
+# # dann plotten
+# ax.plot(x, sin_x)
+
+# # und anzeigen
+# plt.show()
+
+#######################################################################################
+
+# import numpy as np
+# import matplotlib.pyplot as plt
+
+# # ---- Berechnung --------
+# # x als np-array mit 100 Werten im Intervall 0..2 PI anlegen ...
+# x = np.linspace(0, 2*np.pi, 100)
+
+# # ... und den Sinus für alle Werte von x berechnen
+# # sin_x = np.sin(x)
+# sin_x = 0.5*np.sin(2*(x+np.pi/4))
+
+# # ---- Anzeige --------
+# # figure anlegen
+# (fig, ax) = plt.subplots()
+
+# # dann plotten
+# ax.plot(x, sin_x)
+
+# # und anzeigen
+# plt.show()
+
+
+###### Aufgabe 5.1 ######################################################################
+
+# import numpy as np
+# import matplotlib.pyplot as plt
+
+# def calc_sin_function():
+#     x = np.linspace(0, 2*np.pi, 100)
+
+#     y1 = np.sin(x)
+#     y2 = np.sin(3*x)
+#     y3 = np.sin(x)**2
+#     return x, y1, y2, y3
+
+# def plot_function(x, y1, y2, y3):
+
+#     (fig, ax) = plt.subplots()
+#     ax.plot(x, y1, color=&#x27;r&#x27;, linestyle=&#x27;-&#x27;, label=&#x27;sin(x)&#x27;)
+#     ax.plot(x, y2, color=&#x27;b&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;sin(3x)&#x27;)
+#     ax.plot(x, y3, color=&#x27;k&#x27;, linestyle=&#x27;&#x27;, marker=&#x27;+&#x27;, label=&#x27;sin^2(x)&#x27;)
+
+#     ax.grid(True)
+
+#     ax.set_xlabel(&#x27;x [rad]&#x27;)
+#     ax.set_ylabel(&#x27;y&#x27;)
+
+#     ax.legend()
+
+#     ax.set_title(&quot;Plot 3 verschiedener Sinusfunktionen&quot;)
+
+#     plt.show()
+
+# ### Hauptprogramm ###
+
+# x, y1, y2, y3 = calc_sin_function()
+# print(&quot;Berechnung abgeschlossen. Berechnete Stuetzpunkte: &quot;, len(x))
+
+# plot_function(x, y1, y2, y3)
+
+
+# ###### Aufgabe 5.1.2 ######################################################################
+
+# import numpy as np
+# import matplotlib.pyplot as plt
+
+# def calc_sin_function():
+#     x = np.linspace(0, 2*np.pi, 100)
+
+#     y1 = np.sin(x)
+#     y2 = np.sin(3*x)
+#     y3 = np.sin(x)**2
+#     return x, y1, y2, y3
+
+# def plot_funtion(x, y1, y2, y3):
+
+#     (fig, ax) = plt.subplots(3)
+#     ax[0].plot(x, y1, color=&#x27;r&#x27;, linestyle=&#x27;-&#x27;, label=&#x27;sin(x)&#x27;)
+#     ax[1].plot(x, y2, color=&#x27;b&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;sin(3x)&#x27;)
+#     ax[2].plot(x, y3, color=&#x27;k&#x27;, linestyle=&#x27;&#x27;, marker=&#x27;+&#x27;, label=&#x27;sin^2(x)&#x27;)
+
+#     for a in ax:            # a ist nacheinander ax[0], ax[1], ax[2]
+#         a.grid(True)
+#         a.set_xlabel(&#x27;x [rad]&#x27;)
+#         a.set_ylabel(&#x27;y&#x27;)
+#         a.legend()
+#         a.set_title(&quot;Plot einer Sinusfunktion&quot;)
+#     fig.tight_layout() # verhindert, dass sich Beschriftungen überlappen
+#     plt.show()
+
+# ### Hauptprogramm ###
+
+# x, y1, y2, y3 = calc_sin_function()
+# print(&quot;Berechnung abgeschlossen. Berechnete Stuetzpunkte: &quot;, len(x))
+
+# plot_funtion(x, y1, y2, y3)
+
+
+###### Aufgabe 5.1.3 ######################################################################
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+def calc_sin_function():
+    x = np.linspace(0, 2*np.pi, 100)
+
+    y1 = np.sin(x)
+    y2 = np.sin(3*x)
+    y3 = np.sin(x)**2
+    e = np.exp(-0.5*x)
+    y4 = np.sin(10*x)*e
+    return x, y1, y2, y3, y4, e
+
+def plot_function(x, y1, y2, y3, y4, e):
+
+    (fig, ax) = plt.subplots(2, 2)
+    ax[0, 0].plot(x, y1, color=&#x27;r&#x27;, linestyle=&#x27;-&#x27;, label=&#x27;sin(x)&#x27;)
+    ax[0, 1].plot(x, y2, color=&#x27;b&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;sin(3x)&#x27;)
+    ax[1, 0].plot(x, y3, color=&#x27;k&#x27;, linestyle=&#x27;&#x27;, marker=&#x27;+&#x27;, label=&#x27;sin^2(x)&#x27;)
+    ax[1, 1].plot(x, y4, color=&#x27;b&#x27;, linestyle=&#x27;-&#x27;,  label=&#x27;sin(10x)*exp(-0.5x)&#x27;)
+    ax[1, 1].plot(x, e,  color=&#x27;b&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;exp(-0.5x)&#x27;)
+    ax[1, 1].plot(x, -e, color=&#x27;b&#x27;, linestyle=&#x27;--&#x27;, label=&#x27;-exp(-0.5x)&#x27;)
+
+    for a in ax.flat:            # .flat: über ALLE Achsen, auch bei 2x2
+        a.grid(True)
+        a.set_xlabel(&#x27;x [rad]&#x27;)
+        a.set_ylabel(&#x27;y&#x27;)
+        a.legend()
+        a.set_title(&quot;Plot einer Sinusfunktion&quot;)
+
+    ax[0, 0].set_title(&#x27;sin(x)&#x27;)
+    ax[0, 1].set_title(&#x27;sin(3x)&#x27;)
+    ax[1, 0].set_title(&#x27;sin^2(x)&#x27;)
+    ax[1, 1].set_title(&#x27;sin(10x)*exp(-0.5x) mit Einhüllende&#x27;)
+    fig.tight_layout() # verhindert, dass sich Beschriftungen überlappen
+    plt.show()
+
+### Hauptprogramm ###
+
+x, y1, y2, y3, y4, e = calc_sin_function()
+print(&quot;Berechnung abgeschlossen. Berechnete Stuetzpunkte: &quot;, len(x))
+
+plot_function(x, y1, y2, y3, y4, e)</code></pre><button class="copy" type="button">Kopieren</button></div>
+</section>
+</main>
+<script>
+(function(){
+  try{ if(localStorage.getItem('mpdark')==='1') document.body.classList.add('dark'); }catch(e){}
+  document.getElementById('dm').addEventListener('click',function(){
+    var d=document.body.classList.toggle('dark');
+    try{ localStorage.setItem('mpdark', d?'1':'0'); }catch(e){}
+  });
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.parentNode.querySelector('code').textContent;
+      function ok(){ b.textContent='Kopiert'; setTimeout(function(){b.textContent='Kopieren';},1400); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok();}); } else { fb(t); ok(); }
+    });
+  });
+  function fb(t){ var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(a); }
+})();
+</script>
+</body>
+</html>
