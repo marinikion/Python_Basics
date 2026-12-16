@@ -239,7 +239,9 @@ td:first-child{font-weight:500}
 <a class="navlink cat-6" href="#ue9" data-page="ue9">Übung 9: JSON &amp; Fehlerbehandlung</a>
 <div class="subnav cat-6" data-for="ue9"><a class="sublink" href="#ue9/ue9-info" data-card="ue9-info">Worum es geht</a><a class="sublink" href="#ue9/ue9-task_9_1_1_client" data-card="ue9-task_9_1_1_client">task_9_1_1_client.py</a><a class="sublink" href="#ue9/ue9-task_9_1_1_server" data-card="ue9-task_9_1_1_server">task_9_1_1_server.py</a><a class="sublink" href="#ue9/ue9-task_9_1_2_client" data-card="ue9-task_9_1_2_client">task_9_1_2_client.py</a><a class="sublink" href="#ue9/ue9-task_9_1_2_server" data-card="ue9-task_9_1_2_server">task_9_1_2_server.py</a><a class="sublink" href="#ue9/ue9-task_9_2_1_client" data-card="ue9-task_9_2_1_client">task_9_2_1_client.py</a><a class="sublink" href="#ue9/ue9-task_9_2_1_server" data-card="ue9-task_9_2_1_server">task_9_2_1_server.py</a><a class="sublink" href="#ue9/ue9-task_9_2_2_client" data-card="ue9-task_9_2_2_client">task_9_2_2_client.py</a><a class="sublink" href="#ue9/ue9-task_9_2_2_server" data-card="ue9-task_9_2_2_server">task_9_2_2_server.py</a></div>
 <a class="navlink cat-6" href="#ue10" data-page="ue10">Übung 10: Bildverarbeitung &amp; Faltung</a>
-<div class="subnav cat-6" data-for="ue10"><a class="sublink" href="#ue10/ue10-info" data-card="ue10-info">Worum es geht</a><a class="sublink" href="#ue10/ue10-task_10_1" data-card="ue10-task_10_1">task_10_1.py</a><a class="sublink" href="#ue10/ue10-task_10_2" data-card="ue10-task_10_2">task_10_2.py</a><a class="sublink" href="#ue10/ue10-task_10_3" data-card="ue10-task_10_3">task_10_3.py</a></div></nav>
+<div class="subnav cat-6" data-for="ue10"><a class="sublink" href="#ue10/ue10-info" data-card="ue10-info">Worum es geht</a><a class="sublink" href="#ue10/ue10-task_10_1" data-card="ue10-task_10_1">task_10_1.py</a><a class="sublink" href="#ue10/ue10-task_10_2" data-card="ue10-task_10_2">task_10_2.py</a><a class="sublink" href="#ue10/ue10-task_10_3" data-card="ue10-task_10_3">task_10_3.py</a></div>
+<a class="navlink cat-6" href="#klausurnah" data-page="klausurnah">Weitere gelöste Übungen (klausurnah)</a>
+<div class="subnav cat-6" data-for="klausurnah"><a class="sublink" href="#klausurnah/klausurnah-info" data-card="klausurnah-info">Worum es geht</a><a class="sublink" href="#klausurnah/klausurnah-code" data-card="klausurnah-code">ipp_klausurübungen.py</a></div></nav>
 <main>
 <div id="results"></div>
 <section class="page cat-0" id="p-home" data-id="home" data-title="Start" data-cat="Start" data-ci="0"><div class="pagehead"><div class="crumb">Ingenieurwissenschaftliches Programmieren mit Python</div><h2>Klausur-Lernzettel</h2><p class="intro">Mi 16.12.2026, 14:00–15:30 am PC, alle Hilfsmittel außer KI. Läuft komplett offline. <b>Suchen:</b> Taste <code>/</code> · <b>Enter</b> öffnet den ersten Treffer · <b>Esc</b> schließt.</p></div><div class="card kern" id="home-finder" data-title="Ich will …"><h3>Ich will … <span class="badge">★ Klausur-Kern</span></h3><p class="intro" style="margin:0 0 .3rem">Aufgabe suchen, Code ablesen oder draufklicken. Die Reihenfolge folgt der Klausur: einlesen → verarbeiten → plotten → ausgeben.</p><div class="finder"><div class="fgroup cat-2"><h4>1 · Einlesen</h4><a class="fi" href="#start/start-a"><span>CSV mit Komma + Kopfzeile<span class="go">→</span></span><code>np.loadtxt(name, delimiter=",", skiprows=1)</code></a><a class="fi" href="#csv/csv-loadtxt"><span>Datei mit Leerzeichen/Tabs<span class="go">→</span></span><code>np.loadtxt(name)</code></a><a class="fi" href="#start/start-dateicheck"><span>Welche Parameter passen zu meiner Datei?<span class="go">→</span></span><code>delimiter / skiprows / usecols</code></a><a class="fi" href="#start/start-b"><span>Semikolon, Dezimalkomma, Text in Spalten<span class="go">→</span></span><code>zeile.split(";") … replace(",", ".")</code></a><a class="fi" href="#dateien/dat-lesen"><span>Datei Zeile für Zeile von Hand<span class="go">→</span></span><code>for zeile in fd: zeile.strip().split(",")</code></a><a class="fi" href="#numpy/np-index"><span>eine Spalte herausholen<span class="go">→</span></span><code>daten[:, 1]</code></a><a class="fi" href="#csv/csv-loadtxt"><span>Spalten direkt in Variablen<span class="go">→</span></span><code>t, y = np.loadtxt(..., unpack=True)</code></a><a class="fi" href="#csv/csv-genfromtxt"><span>Spaltennamen aus der Kopfzeile<span class="go">→</span></span><code>np.genfromtxt(..., names=True)</code></a><a class="fi" href="#start/start-c"><span>Dateiname abfragen + Fehler abfangen<span class="go">→</span></span><code>try: … except FileNotFoundError:</code></a><a class="fi" href="#dateien/dat-pfad"><span>Datei wird nicht gefunden<span class="go">→</span></span><code>pwd · ls · cd · os.getcwd()</code></a></div><div class="fgroup cat-1"><h4>2 · Verarbeiten</h4><a class="fi" href="#start/start-auswertung"><span>Mittelwert, Max, Min<span class="go">→</span></span><code>np.mean(y)  np.max(y)  np.min(y)</code></a><a class="fi" href="#start/start-auswertung"><span>Zeitpunkt des Maximums<span class="go">→</span></span><code>t[np.argmax(y)]</code></a><a class="fi" href="#numpy/np-index"><span>Werte filtern / zählen<span class="go">→</span></span><code>y[y &gt; 25]   np.sum(y &gt; 25)</code></a><a class="fi" href="#start/start-auswertung"><span>Zeitbereich ausschneiden<span class="go">→</span></span><code>(t &gt;= 10) &amp; (t &lt;= 20)</code></a><a class="fi" href="#start/start-auswertung"><span>Ableitung / Integral<span class="go">→</span></span><code>np.gradient(y, t)  np.trapezoid(y, t)</code></a><a class="fi" href="#numpy/np-rechnen"><span>mit ganzem Array rechnen<span class="go">→</span></span><code>v_kmh = v * 3.6   np.sin(x)</code></a><a class="fi" href="#numpy/np-erzeugen"><span>Zeitachse erzeugen<span class="go">→</span></span><code>np.arange(0, t_end + dt, dt)</code></a><a class="fi" href="#numpy/np-zeitindex"><span>Zeit → Index<span class="go">→</span></span><code>k = int(round(t / dt))</code></a><a class="fi" href="#simulation/sim-muster"><span>Simulation Schritt für Schritt<span class="go">→</span></span><code>for k in range(len(t) - 1):</code></a><a class="fi" href="#schleifen/schl-muster"><span>Summe, Zähler, Maximum per Schleife<span class="go">→</span></span><code>summe += w</code></a></div><div class="fgroup cat-3"><h4>3 · Plotten</h4><a class="fi" href="#plot/plot-geruest"><span>Plot mit Achsen, Titel, Grid<span class="go">→</span></span><code>fig, ax = plt.subplots()</code></a><a class="fi" href="#stile/stil-format"><span>Farbe / Linie / Marker kurz<span class="go">→</span></span><code>'r--'  'bo'  'k+'</code></a><a class="fi" href="#stile/stil-farben"><span>alle Farben<span class="go">→</span></span><code>color='tab:blue'</code></a><a class="fi" href="#stile/stil-linien"><span>alle Linienstile<span class="go">→</span></span><code>linestyle=':'</code></a><a class="fi" href="#stile/stil-marker"><span>alle Marker<span class="go">→</span></span><code>marker='o'</code></a><a class="fi" href="#plot/plot-legende"><span>Legende<span class="go">→</span></span><code>label='…'  +  ax.legend()</code></a><a class="fi" href="#subplots/sub-grund"><span>mehrere Diagramme<span class="go">→</span></span><code>plt.subplots(2, 1)  ax[0]  ax.flat</code></a><a class="fi" href="#subplots/sub-twin"><span>zweite y-Achse<span class="go">→</span></span><code>ax2 = ax.twinx()</code></a><a class="fi" href="#plot/plot-achsen"><span>Achsenbereich, Hilfslinie, Text<span class="go">→</span></span><code>ax.set_xlim  ax.axhline  ax.text</code></a><a class="fi" href="#subplots/sub-typen"><span>Balken, Histogramm, Punkte, Stäbe<span class="go">→</span></span><code>ax.bar  ax.hist  ax.scatter  ax.stem</code></a></div><div class="fgroup cat-0"><h4>4 · Ausgeben &amp; Speichern</h4><a class="fi" href="#strings/strings-fstring"><span>Zahl mit 2 Nachkommastellen<span class="go">→</span></span><code>f"{x:.2f}"</code></a><a class="fi" href="#strings/strings-fstring"><span>Tabelle ausgerichtet ausgeben<span class="go">→</span></span><code>f"{x:8.3f} {y:8.3f}"</code></a><a class="fi" href="#start/start-schreiben"><span>Ergebnis als CSV speichern<span class="go">→</span></span><code>np.savetxt(name, tab, delimiter=",")</code></a><a class="fi" href="#dateien/dat-schreiben"><span>Datei von Hand schreiben<span class="go">→</span></span><code>fd.write(f"{x} {y}\n")</code></a><a class="fi" href="#start/start-schreiben"><span>Plot als Bild speichern<span class="go">→</span></span><code>fig.savefig("plot.png")</code></a><a class="fi" href="#aufbau/aufbau-meldungen"><span>Meldungen, die der Prof sehen will<span class="go">→</span></span><code>print(len(t), "Werte eingelesen")</code></a></div><div class="fgroup cat-1"><h4>5 · Python-Grundlagen</h4><a class="fi" href="#eingabe/ein-grund"><span>Eingabe als Zahl<span class="go">→</span></span><code>float(input("…"))</code></a><a class="fi" href="#eingabe/ein-valid"><span>Eingabe prüfen, bis sie passt<span class="go">→</span></span><code>while True: try … break</code></a><a class="fi" href="#schleifen/schl-range"><span>for mit range<span class="go">→</span></span><code>for i in range(n):</code></a><a class="fi" href="#schleifen/schl-for"><span>über Liste, mit Index, zwei Listen<span class="go">→</span></span><code>enumerate(l)  zip(x, y)</code></a><a class="fi" href="#schleifen/schl-while"><span>while / break / continue<span class="go">→</span></span><code>while bedingung:</code></a><a class="fi" href="#funktionen/fkt-grund"><span>Funktion mit Rückgabe<span class="go">→</span></span><code>def f(x): … return y</code></a><a class="fi" href="#sammlungen/samm-listen"><span>Liste füllen<span class="go">→</span></span><code>liste.append(x)</code></a><a class="fi" href="#sammlungen/samm-dict"><span>Dictionary<span class="go">→</span></span><code>d["dt"]   d.items()</code></a><a class="fi" href="#strings/strings-methoden"><span>String zerlegen / säubern<span class="go">→</span></span><code>zeile.strip().split(",")</code></a><a class="fi" href="#typen/typen-cast"><span>Typ umwandeln<span class="go">→</span></span><code>int()  float()  str()</code></a></div><div class="fgroup cat-5"><h4>6 · Wenn es hakt</h4><a class="fi" href="#fehler/fehler-tab"><span>Fehlermeldung → Lösung<span class="go">→</span></span><code>ValueError, TypeError, …</code></a><a class="fi" href="#fehler/fehler-stumm"><span>läuft, aber Ergebnis falsch<span class="go">→</span></span><code>arange ohne +dt, fd.close …</code></a><a class="fi" href="#fehler/fehler-lesen"><span>Fehlermeldung richtig lesen<span class="go">→</span></span><code>von unten nach oben</code></a><a class="fi" href="#terminal/term-start"><span>venv / Terminal / VS Code<span class="go">→</span></span><code>source .venv/…/activate</code></a><a class="fi" href="#terminal/term-debug"><span>schnell debuggen<span class="go">→</span></span><code>print(type(x), x)</code></a><a class="fi" href="#uebersicht"><span>Code aus den Übungen<span class="go">→</span></span><code>Übung 1–10</code></a></div></div></div><div class="card" id="home-ablauf" data-title="In 30 Sekunden"><h3>Die Klausur-Kette in 30 Sekunden</h3><div class="codewrap"><div class="code-title">minimal.py</div><pre class="code py"><code>import numpy as np
@@ -2962,7 +2964,588 @@ while True:
         break
 
 vid.release()
-cv2.destroyAllWindows()</code></pre></div></div><div class="pager"><a class="pg-prev" href="#ue9">← Übung 9: JSON &amp; Fehlerbehandlung</a><span></span></div></section>
+cv2.destroyAllWindows()</code></pre></div></div><div class="pager"><a class="pg-prev" href="#ue9">← Übung 9: JSON &amp; Fehlerbehandlung</a><a class="pg-next" href="#klausurnah">Weitere gelöste Übungen (klausurnah) →</a></div></section>
+<section class="page cat-6" id="p-klausurnah" data-id="klausurnah" data-title="Weitere gelöste Übungen (klausurnah)" data-cat="Code aller Übungen" data-ci="6"><div class="pagehead"><div class="crumb">Code aller Übungen</div><h2>Weitere gelöste Übungen (klausurnah)</h2></div><div class="card " id="klausurnah-info" data-title="Worum es geht"><h3><a class="anchor" href="#klausurnah/klausurnah-info">#</a>Worum es geht</h3><p><b>Aufgabe 1:</b> Messwertreihe aus einer Binärdatei einlesen, mit Tiefpass (<code>np.convolve</code>) und Medianfilter verarbeiten, als JSON speichern und in 3 Subplots darstellen.</p><p><b>Aufgabe 2:</b> Bild Zeile für Zeile per Socket senden, empfangen, zusammensetzen und per Tastendruck bearbeiten (grau, heller/dunkler, drehen, spiegeln, invertieren).</p><div class="box info"><div class="box-t">Eingelesene Dateien</div><p><code>raw_data.bin</code>: Binärdatei mit einer Messwertreihe, ein Wert pro Byte (<code>uint8</code>, 0 bis 255), gelesen mit <code>np.fromfile</code>.</p><p><code>filter_data.json</code>: von <code>filter()</code> erzeugt, Dictionary mit den Listen <code>sensor</code>, <code>tiefpass</code> und <code>median</code>.</p><p><code>bild.png</code>: beliebiges PNG- oder JPG-Bild, gelesen mit <code>plt.imread</code>.</p></div><p><b>Starten:</b> <code>python ipp_klausurübungen.py 1</code> oder <code>2</code> (bzw. <code>server</code> / <code>client</code> in zwei Terminals).</p></div><div class="card code" id="klausurnah-code" data-title="ipp_klausurübungen.py"><h3><a class="anchor" href="#klausurnah/klausurnah-code">#</a>ipp_klausurübungen.py</h3><div class="codewrap"><div class="code-title">ipp_klausurübungen.py</div><pre class="code py"><code>#!/usr/bin/python3
+"""
+================================================================================
+IPP - Ingenieurwissenschaftliches Programmieren mit Python
+Klausurvorbereitung:
+================================================================================
+
+Inhalt:
+  AUFGABE 1  filter() + plot()   -&gt; Messwertreihe filtern, JSON, 3 Subplots
+  AUFGABE 2  Bildübertragung     -&gt; Bild zeilenweise per Socket senden,
+                                    empfangen, zusammensetzen und per
+                                    Tastendruck bearbeiten (grau, drehen, ...)
+
+Ausführen:
+  - In Spyder/VS Code: unten bei "MODUS" die Aufgabe auswählen und starten.
+  - Oder im Terminal:
+      python ipp_klausurübungen.py 1        -&gt; Aufgabe 1
+      python ipp_klausurübungen.py 2        -&gt; Aufgabe 2 (Sender + Empfänger
+                                                  in einem Programm, zum Testen)
+      python ipp_klausurübungen.py server   -&gt; Aufgabe 2 nur Empfänger
+      python ipp_klausurübungen.py client   -&gt; Aufgabe 2 nur Sender
+    (bei server/client: zuerst den Server in einem Terminal starten, dann den
+     Client in einem zweiten Terminal)
+
+Hinweis zur Einrückung:
+  Diese Datei auch -&gt; Funktionen lassen sich 1:1 in die Vorlage kopieren.
+  (Niemals Tabs und Leerzeichen mischen -&gt; IndentationError!)
+================================================================================
+"""
+
+#---------------------------------------
+# Importierte Module
+#---------------------------------------
+import sys                        # Kommandozeilenargumente (sys.argv)
+import json                       # JSON lesen/schreiben
+import socket                     # Netzwerkkommunikation (TCP)
+import struct                     # Zahlen in Bytes packen / aus Bytes entpacken
+import threading                  # Sender + Empfänger gleichzeitig (Demo-Modus)
+import time                       # kurze Wartezeiten
+
+import numpy as np                # Arrays, Faltung, Median, ...
+import matplotlib.pyplot as plt   # Plots und Bildanzeige
+
+
+#===============================================================================
+# PARAMETER
+#===============================================================================
+# ES  stehen filter_param und plot_param in 'param.py' und werden
+# mit "from param import *" geladen. Damit diese Datei alleine lauffähig ist,
+# stehen sie hier noch einmal
+#
+# -&gt; In der Klausur: diesen Block NICHT kopieren, sondern 'from param import *'
+#    benutzen (dann gelten die Werte aus der dortigen param.py!).
+#-------------------------------------------------------------------------------
+filter_param = {
+   "input_name" : "raw_data.bin",       # Dateiname der Sensormesswerte
+   "input_dtype" : np.uint8,            # Datentyp der Sensormesswerte
+   "output_name" : 'filter_data.json',  # Dateiname der JSON-Ausgabedatei
+   "output_encoding" : 'UTF-8',         # Codierung der Ausgabedatei
+   "filter_width" : 9,                  # Filterparameter: Breite (3..21)
+  }
+
+plot_param = {
+   "input_name" : "filter_data.json",   # Dateiname der JSON-Eingabedatei
+   "plot_size" : (6,8),                 # Plot-Parameter (Breite, Höhe)
+   "plot_grid" : True,                  # Grid an/aus
+   "plot_dy" : 50,                      # Quantum für die y-Grenzen der Plots
+   "plot_title" : ('Sensormesswerte','Tiefpassfilterung','Medianfilterung')
+                                        # Titel der 3 Subplots
+}
+
+# Parameter für Aufgabe 2 (eigene Namen -&gt; anpassen!)
+bild_param = {
+   "input_name" : "bild.png",           # Bild, das gesendet wird (png/jpg)
+   "host" : "127.0.0.1",                # IP des Empfängers (127.0.0.1 = eigener PC)
+   "port" : 50007,                      # Port (frei wählbar, &gt; 1024)
+   "gray_step" : 20,                    # Schrittweite für heller/dunkler
+}
+
+
+################################################################################
+################################################################################
+##
+##  AUFGABE 1: filter() und plot()
+##
+################################################################################
+################################################################################
+"""
+AUFGABENSTELLUNG 
+--------------------------------------------------------------------------------
+filter():
+  Eine (eindimensionale) Messwertreihe aus einer Datei einlesen und mit
+  2 Filterverfahren verarbeiten:
+    1. Tiefpassfilter (= Mittelwert einer Wertemenge: [6 1 2 8 3] =&gt; 4)
+       - Rechteck-Tiefpass der Breite 'filter_width' (Tipp: np.convolve())
+       - Filterergebnisse sind zu normieren
+       - Auf Datentyp achten: keine Überläufe!
+    2. Medianfilter (= mittlerer Wert einer Wertemenge: [6 1 2 8 3] =&gt; 3)
+       - Breite 'filter_width' (Tipp: np.median(), Aufruf ist NICHT
+         vergleichbar mit np.convolve()!)
+  Messwertreihe und beide Ergebnisreihen in eine JSON-Datei schreiben.
+  Parameter: 'filter_param' in param.py
+
+plot():
+  JSON-Datei einlesen und als 3 Subplots ausgeben:
+    - Fenstergröße 'plot_size'
+    - Reihenfolge: Sensormesswerte, Tiefpassfilterung, Medianfilterung
+    - y-Grenzen auf die nächsten durch 'plot_dy' teilbaren Werte mit
+        y_lim_lo &lt; y_min_data  und  y_lim_hi &gt; y_max_data
+      z.B. dy = 50: min 42 -&gt; 0, min 73 -&gt; 50, max 112 -&gt; 150, max 293 -&gt; 300
+    - Grid abhängig von 'plot_grid'
+    - Titel entsprechend 'plot_title'
+  Parameter: 'plot_param' in param.py
+--------------------------------------------------------------------------------
+"""
+
+#===============================================================================
+# filter()
+#===============================================================================
+def filter():
+  # Hinweis: 'filter' überdeckt die eingebaute Python-Funktion filter().
+  # Der Name ist aber von der Aufgabe vorgegeben -&gt; so lassen.
+
+  #=== Sensordaten einlesen ============
+  # np.fromfile liest eine Binärdatei direkt als numpy-Array ein.
+  # dtype aus param.py benutzen (uint8 = 1 Byte pro Wert, Bereich 0..255),
+  # NICHT fest 'uint8' hinschreiben -&gt; in der Klausur kann ein anderer Typ stehen.
+  # np.fromfile gibt NIE None zurück, sondern wirft bei fehlender Datei
+  # eine Exception -&gt; deshalb try/except statt "if file is None".
+  try:
+    rohdaten = np.fromfile(filter_param["input_name"],
+                           dtype=filter_param["input_dtype"])
+  except FileNotFoundError:
+    print(f"Fehler: Datei '{filter_param['input_name']}' nicht gefunden!")
+    return
+
+  # Kurze Kontrollausgabe (statt jeden Wert einzeln zu drucken)
+  print(f"{rohdaten.size} Messwerte gelesen, dtype={rohdaten.dtype}, "
+        f"min={rohdaten.min()}, max={rohdaten.max()}")
+
+  breite = filter_param["filter_width"]      # Filterbreite, z.B. 9
+
+  #=== Tiefpassfilterung ===============
+  # Idee: Für jeden Punkt die Summe der 'breite' Nachbarwerte bilden und
+  # durch 'breite' teilen = gleitender Mittelwert.
+  #
+  # ÜBERLAUF-FALLE: uint8 kann nur 0..255 speichern.
+  #   np.uint8(200) + np.uint8(100) = 44   (statt 300!)
+  # Die Summe von 9 Werten kann bis 9*255 = 2295 groß werden.
+  # -&gt; VOR der Rechnung in einen größeren Typ umwandeln (int32 oder float64).
+  daten_int = rohdaten.astype(np.int32)       # 0..255 passt sicher, Summe auch
+
+  # Rechteck-Filterkern: 'breite' Einsen, z.B. [1 1 1 1 1 1 1 1 1]
+  kern = np.ones(breite, dtype=np.int32)
+
+  # Faltung = Fenster über die Daten schieben und jeweils aufsummieren.
+  # mode='same' -&gt; Ergebnis hat dieselbe Länge wie die Eingangsdaten
+  #               (Fenster mittig; an den Rändern wird mit 0 aufgefüllt,
+  #                deshalb fallen die ersten/letzten breite//2 Werte ab).
+  # mode='valid' -&gt; nur vollständige Fenster, Ergebnis ist breite-1 kürzer.
+  # mode='full'  -&gt; (Standard!) Ergebnis ist breite-1 LÄNGER -&gt; meist falsch.
+  summe = np.convolve(daten_int, kern, mode='same')
+
+  # Normieren: Summe / Anzahl Werte im Fenster = Mittelwert.
+  # Ergebnis ist float64 (Kommazahlen) -&gt; das ist gewollt.
+  tiefpass = summe / breite
+
+  # Alternative, falls die Ränder NICHT abfallen sollen:
+  #   halb = breite // 2
+  #   daten_rand = np.pad(daten_int, halb, mode='edge')  # Randwerte wiederholen
+  #   tiefpass = np.convolve(daten_rand, kern, mode='valid') / breite
+  #
+  # Alternative Kurzform (Kern direkt normiert, float-Rechnung -&gt; kein Überlauf):
+  #   tiefpass = np.convolve(rohdaten.astype(float), np.ones(breite)/breite, mode='same')
+
+  #=== Medianfilterung =================
+  # np.median(array) liefert EINEN Wert (den mittleren Wert des ganzen Arrays).
+  # Für ein MedianFILTER muss man daher selbst ein Fenster über die Daten
+  # schieben und für JEDES Fenster np.median aufrufen.
+  #
+  # Kein Überlauf, weil nicht aufsummiert wird, sondern nur sortiert und der
+  # mittlere Wert genommen wird (np.median gibt float64 zurück).
+  halb = breite // 2                          # z.B. 9 // 2 = 4 Werte links/rechts
+  median = np.zeros(rohdaten.size)            # Ergebnis-Array (float64), gleiche Länge
+
+  for i in range(rohdaten.size):
+    start = max(0, i - halb)                  # am linken Rand nicht unter 0
+    ende = min(rohdaten.size, i + halb + 1)   # am rechten Rand nicht über Länge
+    fenster = rohdaten[start:ende]            # Werte im Fenster um Punkt i
+    median[i] = np.median(fenster)            # mittlerer Wert des Fensters
+
+  # Alternative ohne Schleife (schneller, aber schwerer zu merken):
+  #   daten_rand = np.pad(rohdaten, halb, mode='edge')
+  #   fenster = np.lib.stride_tricks.sliding_window_view(daten_rand, breite)
+  #   median = np.median(fenster, axis=1)     # Median jeder Zeile = jedes Fensters
+
+  #=== Sensordaten und Filterergebnisse im JSON-Format speichern ===
+  # JSON kennt keine numpy-Arrays -&gt; mit .tolist() in Python-Listen umwandeln.
+  # WICHTIG: tolist() gibt eine NEUE Liste zurück, ändert das Array nicht!
+  #   falsch:  rohdaten.tolist()                (Ergebnis geht verloren)
+  #   richtig: liste = rohdaten.tolist()
+  daten_json = {
+    "sensor"   : rohdaten.tolist(),           # Original-Messwerte
+    "tiefpass" : tiefpass.tolist(),           # Tiefpass-Ergebnis
+    "median"   : median.tolist(),             # Median-Ergebnis
+  }
+
+  # Datei zum Schreiben ('w') öffnen, Encoding aus param.py.
+  # json.dump(objekt, DATEIOBJEKT) -&gt; zweites Argument ist f, NICHT der Dateiname!
+  with open(filter_param["output_name"], 'w',
+            encoding=filter_param["output_encoding"]) as f:
+    json.dump(daten_json, f, indent=2)        # indent=2 -&gt; lesbar formatiert
+
+  print(f"Ergebnisse gespeichert in '{filter_param['output_name']}'")
+  return
+
+
+#===============================================================================
+# Hilfsfunktion: y-Grenzen auf Vielfache von dy runden
+#===============================================================================
+def y_grenzen(werte, dy):
+  # Gesucht: nächstes Vielfaches von dy, das ECHT kleiner als min ist
+  #          bzw. ECHT größer als max ist.
+  #
+  # Unten: lo = (ceil(min/dy) - 1) * dy
+  #   min=42: ceil(0.84)=1 -&gt; (1-1)*50 =   0  ✓
+  #   min=73: ceil(1.46)=2 -&gt; (2-1)*50 =  50  ✓
+  #   min=50: ceil(1.00)=1 -&gt; (1-1)*50 =   0  ✓ (0 &lt; 50, echt kleiner)
+  #   (mit floor(min/dy)*dy käme bei min=50 -&gt; 50 raus = NICHT echt kleiner!)
+  #
+  # Oben:  hi = (floor(max/dy) + 1) * dy
+  #   max=112: floor(2.24)=2 -&gt; (2+1)*50 = 150  ✓
+  #   max=293: floor(5.86)=5 -&gt; (5+1)*50 = 300  ✓
+  #   max=300: floor(6.00)=6 -&gt; (6+1)*50 = 350  ✓ (echt größer)
+  y_min = np.min(werte)
+  y_max = np.max(werte)
+  lo = (np.ceil(y_min / dy) - 1) * dy
+  hi = (np.floor(y_max / dy) + 1) * dy
+  return lo, hi
+
+
+#===============================================================================
+# plot()
+#===============================================================================
+def plot():
+  #-------------------------------------
+  # Einlesen der Daten im JSON-Format
+  #-------------------------------------
+  # Datei zum Lesen ('r') öffnen, json.load(f) liefert das Dictionary zurück.
+  try:
+    with open(plot_param["input_name"], 'r', encoding='UTF-8') as f:
+      daten = json.load(f)
+  except FileNotFoundError:
+    print(f"Fehler: Datei '{plot_param['input_name']}' nicht gefunden!")
+    return
+
+  # Die Listen aus dem Dictionary holen und wieder in numpy-Arrays umwandeln.
+  # Reihenfolge laut Aufgabe: Sensor, Tiefpass, Median.
+  # Die Schlüssel müssen EXAKT so heißen wie in filter() geschrieben!
+  reihen = [np.array(daten["sensor"]),
+            np.array(daten["tiefpass"]),
+            np.array(daten["median"])]
+
+  #-------------------------------------
+  # Plot anlegen
+  #-------------------------------------
+  # 3 Zeilen, 1 Spalte -&gt; 3 Subplots untereinander.
+  # figsize erwartet (Breite, Höhe) in Zoll -&gt; direkt das Tupel aus param.py.
+  fig, axs = plt.subplots(3, 1, figsize=plot_param["plot_size"])
+
+  # Statt 3x denselben Code zu schreiben: Schleife über alle Subplots.
+  # zip() läuft gleichzeitig durch Achsen, Datenreihen und Titel.
+  for ax, werte, titel in zip(axs, reihen, plot_param["plot_title"]):
+    ax.plot(werte)                                    # Daten zeichnen
+
+    lo, hi = y_grenzen(werte, plot_param["plot_dy"])  # y-Grenzen berechnen
+    ax.set_ylim(lo, hi)                               # set_ylim(unten, oben)
+
+    ax.grid(plot_param["plot_grid"])                  # True -&gt; an, False -&gt; aus
+    ax.set_title(titel)                               # Titel des Subplots
+    ax.set_xlabel("Index")                            # Achsenbeschriftung
+    ax.set_ylabel("Wert")
+
+  fig.tight_layout()    # Abstände automatisch, damit sich Titel nicht überlappen
+  plt.show()            # Fenster anzeigen
+  return
+
+
+################################################################################
+################################################################################
+##
+##  AUFGABE 2: Bild zeilenweise über Socket übertragen und bearbeiten
+##
+################################################################################
+################################################################################
+"""
+AUFGABENSTELLUNG 
+--------------------------------------------------------------------------------
+  - Ein Bild einlesen und Zeile für Zeile über eine Netzwerkverbindung
+    (Socket/Server) an ein zweites Programm schicken.
+  - Das empfangende Programm entpackt die Daten und setzt das Bild wieder
+    zusammen.
+  - Das empfangene Bild wird angezeigt und per Tastendruck bearbeitet:
+    Grauwert einstellen, drehen, spiegeln (Bildoperationen).
+--------------------------------------------------------------------------------
+
+Aufbau der Lösung:
+  Empfänger = SERVER  (wartet auf Verbindung)  -&gt; bild_empfangen()
+  Sender    = CLIENT  (verbindet sich, sendet) -&gt; bild_senden()
+
+Protokoll (was über die Leitung geht):
+  1. Kopf:  3 Zahlen (Höhe, Breite, Kanäle) als je 4 Byte  -&gt; struct '!III'
+  2. Dann für jede Zeile:
+       Zeilennummer (4 Byte, struct '!I') + Pixeldaten der Zeile
+       (Breite * Kanäle Bytes, uint8)
+
+Tastenbelegung im Bildfenster:
+  g = Graustufen       + = heller          - = dunkler
+  r = 90° rechts       l = 90° links
+  h = horizontal spiegeln (links&lt;-&gt;rechts)  v = vertikal spiegeln (oben&lt;-&gt;unten)
+  i = invertieren      o = Original        q = Fenster schließen
+"""
+
+#===============================================================================
+# Hilfsfunktion: genau 'anzahl' Bytes empfangen
+#===============================================================================
+def recv_alles(sock, anzahl):
+  # WICHTIG: sock.recv(n) liefert BIS ZU n Bytes, oft aber weniger!
+  # (TCP ist ein Datenstrom, Pakete können zerstückelt ankommen.)
+  # Deshalb so lange empfangen, bis wirklich 'anzahl' Bytes da sind.
+  puffer = b''                                   # leere Byte-Kette
+  while len(puffer) &lt; anzahl:
+    paket = sock.recv(anzahl - len(puffer))      # Rest anfordern
+    if not paket:                                # b'' = Verbindung geschlossen
+      raise ConnectionError("Verbindung vorzeitig beendet")
+    puffer += paket                              # anhängen
+  return puffer
+
+
+#===============================================================================
+# Bild laden und auf uint8 (0..255) bringen
+#===============================================================================
+def bild_laden(name):
+  bild = plt.imread(name)          # liest png/jpg als numpy-Array (Höhe, Breite, Kanäle)
+
+  # PNG wird von plt.imread als float 0.0..1.0 geliefert, JPG als uint8 0..255.
+  # Für die Übertragung einheitlich uint8 (1 Byte pro Wert) verwenden.
+  if bild.dtype != np.uint8:
+    bild = (bild * 255).round().astype(np.uint8)
+
+  # PNG kann einen Alpha-Kanal haben (RGBA = 4 Kanäle) -&gt; nur RGB behalten.
+  if bild.ndim == 3 and bild.shape[2] == 4:
+    bild = bild[:, :, :3]
+
+  return bild
+
+
+#===============================================================================
+# SENDER (Client): Bild Zeile für Zeile verschicken
+#===============================================================================
+def bild_senden():
+  try:
+    bild = bild_laden(bild_param["input_name"])
+  except FileNotFoundError:
+    print(f"Fehler: Bild '{bild_param['input_name']}' nicht gefunden!")
+    return
+
+  hoehe, breite = bild.shape[:2]                     # Anzahl Zeilen, Spalten
+  kanaele = 1 if bild.ndim == 2 else bild.shape[2]   # Graubild: 1, Farbe: 3
+  print(f"Sender: Bild {hoehe}x{breite}, {kanaele} Kanal/Kanäle")
+
+  # TCP-Socket anlegen: AF_INET = IPv4, SOCK_STREAM = TCP
+  # 'with' schließt den Socket am Ende automatisch.
+  with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+
+    # Verbinden. Falls der Server noch nicht bereit ist, ein paar Mal probieren.
+    for versuch in range(20):
+      try:
+        s.connect((bild_param["host"], bild_param["port"]))  # Tupel (IP, Port)!
+        break
+      except ConnectionRefusedError:
+        time.sleep(0.25)
+    else:                          # for-else: läuft nur, wenn KEIN break kam
+      print("Sender: Server nicht erreichbar!")
+      return
+
+    # 1. Kopf senden: 3 vorzeichenlose 4-Byte-Integer.
+    #    '!' = Netzwerk-Byte-Reihenfolge (big endian), 'I' = unsigned int (4 Byte)
+    kopf = struct.pack('!III', hoehe, breite, kanaele)   # -&gt; 12 Bytes
+    s.sendall(kopf)              # sendall schickt garantiert ALLE Bytes
+
+    # 2. Zeile für Zeile senden
+    for zeile_nr in range(hoehe):
+      zeile = bild[zeile_nr]                         # eine Zeile: (breite, kanaele)
+      nachricht = struct.pack('!I', zeile_nr) + zeile.tobytes()  # Nr + Pixel-Bytes
+      s.sendall(nachricht)
+
+  print(f"Sender: {hoehe} Zeilen gesendet")
+
+
+#===============================================================================
+# EMPFÄNGER (Server): Bild Zeile für Zeile empfangen und zusammensetzen
+#===============================================================================
+def bild_empfangen():
+  with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
+    # Port sofort wiederverwenden dürfen (sonst "Address already in use",
+    # wenn man das Programm kurz hintereinander neu startet).
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
+    server.bind((bild_param["host"], bild_param["port"]))  # an IP + Port binden
+    server.listen(1)                                       # auf 1 Verbindung warten
+    print(f"Empfänger: warte auf Port {bild_param['port']} ...")
+
+    verbindung, adresse = server.accept()  # blockiert, bis ein Client kommt
+    print(f"Empfänger: verbunden mit {adresse}")
+
+    with verbindung:
+      # 1. Kopf entpacken: genau 12 Bytes lesen -&gt; 3 Zahlen
+      hoehe, breite, kanaele = struct.unpack('!III', recv_alles(verbindung, 12))
+      print(f"Empfänger: Bild {hoehe}x{breite}, {kanaele} Kanal/Kanäle")
+
+      bytes_pro_zeile = breite * kanaele                   # uint8 -&gt; 1 Byte/Wert
+      bild = np.zeros((hoehe, breite, kanaele), dtype=np.uint8)  # leeres Bild
+
+      # 2. Alle Zeilen empfangen
+      for _ in range(hoehe):
+        (zeile_nr,) = struct.unpack('!I', recv_alles(verbindung, 4))  # Tupel mit 1 Element!
+        roh = recv_alles(verbindung, bytes_pro_zeile)      # Pixel-Bytes der Zeile
+        zeile = np.frombuffer(roh, dtype=np.uint8)         # Bytes -&gt; 1D-Array
+        bild[zeile_nr] = zeile.reshape(breite, kanaele)    # in richtige Zeile schreiben
+
+  # Graubild: überflüssige 3. Dimension entfernen -&gt; (hoehe, breite)
+  if kanaele == 1:
+    bild = bild[:, :, 0]
+
+  print("Empfänger: Bild vollständig empfangen")
+  return bild
+
+
+#===============================================================================
+# Bildoperationen
+#===============================================================================
+def in_graustufen(bild):
+  # Schon grau (2D)? Dann nichts tun.
+  if bild.ndim == 2:
+    return bild
+  # Gewichtete Summe der Farbkanäle (Helligkeitsempfinden des Auges):
+  # grau = 0.299*R + 0.587*G + 0.114*B   (Ergebnis float -&gt; zurück nach uint8)
+  r = bild[:, :, 0].astype(float)
+  g = bild[:, :, 1].astype(float)
+  b = bild[:, :, 2].astype(float)
+  grau = 0.299 * r + 0.587 * g + 0.114 * b
+  return grau.round().astype(np.uint8)
+  # Einfache Alternative: grau = bild.mean(axis=2).astype(np.uint8)
+
+
+def helligkeit_aendern(bild, delta):
+  # ÜBERLAUF-FALLE wie in Aufgabe 1: uint8 250 + 20 = 14 (!)
+  # -&gt; erst in int16 rechnen (Bereich -32768..32767), dann auf 0..255
+  #    begrenzen (np.clip) und zurück nach uint8.
+  neu = bild.astype(np.int16) + delta
+  return np.clip(neu, 0, 255).astype(np.uint8)
+
+
+def invertieren(bild):
+  return 255 - bild            # Negativ: hell &lt;-&gt; dunkel (kein Überlauf, 255-x &gt;= 0)
+
+
+#===============================================================================
+# Bild anzeigen und per Tastendruck bearbeiten
+#===============================================================================
+def bild_anzeigen(original):
+  # matplotlib hat eigene Tastenkürzel (z.B. g = Gitter, h/r = Home,
+  # v = vorwärts, o = Zoom, q = schließen, l = log-Achse).
+  # Die würden mit unseren Tasten kollidieren -&gt; alle Standard-Kürzel löschen.
+  # (Muss VOR plt.subplots() passieren!)
+  for schluessel in plt.rcParams:
+    if schluessel.startswith('keymap.'):
+      plt.rcParams[schluessel] = []
+
+  # Das aktuelle Bild in einem Dictionary speichern, damit die innere
+  # Funktion taste() es verändern kann (Dictionary ist veränderbar).
+  zustand = {"bild": original.copy()}
+
+  fig, ax = plt.subplots()
+
+  # --- Bild neu zeichnen ----------------------------------------------------
+  def zeichnen():
+    ax.clear()                               # alten Inhalt löschen
+    bild = zustand["bild"]
+    if bild.ndim == 2:
+      # Graubild: Farbskala grau, fest 0..255 (sonst skaliert matplotlib
+      # automatisch und heller/dunkler wäre nicht sichtbar!)
+      ax.imshow(bild, cmap='gray', vmin=0, vmax=255)
+    else:
+      ax.imshow(bild)                        # Farbbild (RGB, uint8)
+    ax.set_title("g grau | +/- hell | r/l drehen | h/v spiegeln\n"
+                 "i invert. | o Original | q Ende", fontsize=9)
+    ax.axis('off')                           # keine Achsen
+    fig.canvas.draw_idle()                   # Fenster aktualisieren
+
+  # --- Tastendruck auswerten -----------------------------------------------
+  def taste(event):
+    bild = zustand["bild"]
+    schritt = bild_param["gray_step"]
+
+    if event.key == 'g':
+      bild = in_graustufen(bild)
+    elif event.key == '+':
+      bild = helligkeit_aendern(bild, +schritt)
+    elif event.key == '-':
+      bild = helligkeit_aendern(bild, -schritt)
+    elif event.key == 'r':
+      bild = np.rot90(bild, k=-1)    # k=-1 -&gt; 90° im Uhrzeigersinn
+    elif event.key == 'l':
+      bild = np.rot90(bild, k=1)     # k=1  -&gt; 90° gegen den Uhrzeigersinn
+    elif event.key == 'h':
+      bild = np.fliplr(bild)         # links &lt;-&gt; rechts (= bild[:, ::-1])
+    elif event.key == 'v':
+      bild = np.flipud(bild)         # oben &lt;-&gt; unten  (= bild[::-1, :])
+    elif event.key == 'i':
+      bild = invertieren(bild)
+    elif event.key == 'o':
+      bild = original.copy()         # zurück zum Original
+    elif event.key == 'q':
+      plt.close(fig)                 # Fenster schließen
+      return
+    else:
+      return                         # andere Taste -&gt; nichts tun
+
+    print(f"Taste '{event.key}' -&gt; Bildgröße {bild.shape}")
+    zustand["bild"] = bild           # neues Bild merken
+    zeichnen()
+
+  # Funktion 'taste' bei jedem Tastendruck aufrufen lassen
+  fig.canvas.mpl_connect('key_press_event', taste)
+
+  zeichnen()
+  plt.show()
+
+
+"""
+================================================================================
+Hauptprogramm
+================================================================================
+"""
+# Für Spyder/VS Code: hier die Aufgabe wählen ('1', '2', 'server', 'client').
+# Im Terminal überschreibt das erste Argument diesen Wert.
+MODUS = '1'
+
+if __name__ == '__main__':
+  modus = sys.argv[1] if len(sys.argv) &gt; 1 else MODUS
+
+  if modus == '1':
+    print('IPP Aufgabe 1: Filter + Plot')
+    filter()
+    plot()
+
+  elif modus == 'server':
+    print('IPP Aufgabe 2: Empfänger (Server)')
+    bild = bild_empfangen()
+    bild_anzeigen(bild)
+
+  elif modus == 'client':
+    print('IPP Aufgabe 2: Sender (Client)')
+    bild_senden()
+
+  elif modus == '2':
+    # Beides in einem Programm: Sender läuft in einem eigenen Thread,
+    # Empfänger + Anzeige im Hauptthread (matplotlib muss im Hauptthread laufen).
+    print('IPP Aufgabe 2: Sender + Empfänger (Demo)')
+    sender = threading.Thread(target=bild_senden)
+    sender.start()                 # Sender startet (versucht zu verbinden)
+    bild = bild_empfangen()        # Server wartet und empfängt
+    sender.join()                  # warten, bis der Sender fertig ist
+    bild_anzeigen(bild)
+
+  else:
+    print(f"Unbekannter Modus '{modus}' -&gt; 1, 2, server oder client")
+#-------------------------------------------------------------------------------
+</code></pre></div></div><div class="pager"><a class="pg-prev" href="#ue10">← Übung 10: Bildverarbeitung &amp; Faltung</a><span></span></div></section>
 </main>
 </div>
 <button id="totop" title="Nach oben">↑ nach oben</button>
